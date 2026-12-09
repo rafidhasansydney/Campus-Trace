@@ -1,0 +1,91 @@
+.profile-page {
+    min-height: 100vh;
+    background: #f3ece0;
+}
+
+.profile-container {
+    width: min(calc(100% - 40px), 1000px);
+    margin-inline: auto;
+}
+
+.profile-nav {
+    background: var(--deep-teal);
+    color: var(--white);
+}
+
+.profile-nav-inner {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.profile-brand, .profile-return { color: inherit; text-decoration: none; }
+.profile-brand:hover, .profile-return:hover { color: var(--amber); }
+.profile-return { font-size: .9rem; white-space: nowrap; }
+.profile-nav a:focus-visible { outline: 2px solid var(--amber); outline-offset: 5px; }
+
+.profile-heading { padding: 38px 0 21px; }
+.profile-heading h1 { margin: 0 0 7px; font: 400 clamp(2.45rem, 5vw, 3.7rem)/1.04 var(--serif); letter-spacing: -.045em; }
+.profile-heading p { margin: 0; color: var(--muted); }
+
+.profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 123px;
+    padding: 20px clamp(17px, 3vw, 27px);
+    border: 1px solid #31594c;
+    border-radius: 14px;
+    background:
+        linear-gradient(90deg, #103a32 0%, #103a32 32%, rgba(16, 58, 50, .97) 47%, rgba(16, 58, 50, .19) 100%),
+        #103a32 url("metropolitan-campus.webp") 50% 52% / cover no-repeat;
+    color: var(--white);
+}
+
+.profile-avatar {
+    display: grid;
+    flex: 0 0 47px;
+    height: 47px;
+    place-items: center;
+    padding: 3px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--amber);
+    color: var(--deep-teal);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.profile-identity-text { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.profile-identity-text strong { font-size: 1.1rem; }
+.profile-identity-text span { color: #daebdd; font-size: .92rem; }
+.profile-preview-note { margin: 10px 0 23px; color: var(--muted); font-size: .87rem; }
+
+.profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; padding-bottom: 48px; }
+.profile-card { padding: clamp(18px, 3vw, 28px); border: 1px solid #d9cfba; border-radius: 15px; background: #fff8e9; }
+.profile-card-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 21px; }
+.profile-card-heading h2 { margin: 0; font-size: 1.15rem; font-weight: 680; }
+.profile-card-icon { display: grid; width: 35px; height: 35px; flex: 0 0 auto; place-items: center; border-radius: 8px; background: #e4eddf; color: var(--teal); }
+#password-heading { color: #513d29; }
+.profile-card:has(#password-heading) .profile-card-icon { background: #f4e2bc; color: #674716; }
+.profile-card-icon .icon { width: 18px; height: 18px; }
+.profile-card .form-control { min-height: 48px; }
+.profile-help { margin: 5px 0 0; color: var(--muted); font-size: .82rem; }
+.profile-submit { justify-content: center; justify-self: start; min-height: 43px; margin-top: 4px; }
+.profile-card .preview-status:empty { display: none; }
+.profile-card .preview-status:not(:empty) { margin: 0; }
+
+@media (max-width: 700px) {
+    .profile-container { width: calc(100% - 32px); }
+    .profile-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-bottom: 28px; }
+    .profile-heading { padding-top: 27px; }
+    .profile-card-heading { margin-bottom: 17px; }
+    .profile-identity {
+        min-height: 108px;
+        background-image:
+            linear-gradient(90deg, #103a32 0%, rgba(16, 58, 50, .99) 36%, rgba(16, 58, 50, .93) 70%, rgba(16, 58, 50, .48) 100%),
+            url("metropolitan-campus.webp");
+    }
+}
