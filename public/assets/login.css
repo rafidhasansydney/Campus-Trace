@@ -253,3 +253,10 @@ body { --page-gutter: clamp(30px, 6.1vw, 96px); }
         transition: none;
     }
 }
+
+.signup-page .form-heading h1 { font-size: clamp(2.15rem, 3.3vw, 2.7rem); }
+.signup-page .login-form { gap: 14px; }
+
+@media (max-width: 800px) {
+    .signup-page .auth-layout { padding-top: clamp(47px, 9svh, 92px); }
+}
