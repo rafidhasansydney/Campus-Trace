@@ -1,0 +1,10 @@
+@media (prefers-reduced-motion: no-preference) {
+    .page-enter {
+        animation: page-enter 320ms cubic-bezier(.2, .65, .35, 1) both;
+    }
+
+    @keyframes page-enter {
+        from { opacity: .7; transform: translateY(7px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+}
