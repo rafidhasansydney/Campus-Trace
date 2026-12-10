@@ -1,5 +1,7 @@
 :root {
     color-scheme: light;
+    --campus-gutter: clamp(18px, 4vw, 66px);
+    --campus-content-width: min(100% - 2 * var(--campus-gutter), 1536px);
     --ink: #152f2b;
     --muted: #53645e;
     --teal: #105b4e;
@@ -260,3 +262,5 @@ body { --page-gutter: clamp(30px, 6.1vw, 96px); }
 @media (max-width: 800px) {
     .signup-page .auth-layout { padding-top: clamp(47px, 9svh, 92px); }
 }
+
+.auth-browse { margin: 10px 0 0; font-size: .88rem; }

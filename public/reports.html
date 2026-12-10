@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d3733">
+    <title>Campus reports | CampusTrace</title>
+    <link rel="icon" href="assets/brand.svg?v=2" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="assets/login.css?v=9">
+    <script src="assets/campus-nav-state.js?v=1"></script>
+    <link rel="stylesheet" href="assets/campus-nav.css?v=2">
+    <link rel="stylesheet" href="assets/reports.css?v=11">
+    <link rel="stylesheet" href="assets/motion.css?v=3">
+    <script src="assets/campus-api.js?v=3" defer></script>
+    <script src="assets/campus-nav.js?v=2" defer></script>
+    <script src="assets/reports.js?v=9" defer></script>
+</head>
+<body class="reports-page">
+    <header class="campus-nav">
+        <div class="campus-nav-inner">
+            <a class="wordmark campus-brand" href="reports.html" aria-label="CampusTrace home" aria-current="page">
+                <img class="wordmark-icon" src="assets/brand.svg?v=2" width="40" height="40" alt="">
+                <span>CampusTrace</span>
+            </a>
+            <nav aria-label="CampusTrace pages">
+                <a href="manage.html" id="manage-link">
+                    <svg class="icon" aria-hidden="true"><use href="assets/report-icons.svg#reports"></use></svg>
+                    <span>My reports</span>
+                </a>
+                <a href="claims.html" id="claims-link">
+                    <svg class="icon" aria-hidden="true"><use href="assets/report-icons.svg#claims"></use></svg>
+                    <span class="claims-label-student">Claims</span>
+                    <span class="claims-label-admin">Review claims</span>
+                </a>
+                <a href="profile.html" id="profile-link">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#person"></use></svg>
+                    <span>Profile</span>
+                </a>
+            </nav>
+            <a class="campus-account-action" href="login.html" id="reports-login">Log in</a>
+            <button class="campus-account-action campus-logout" type="button">
+                <svg class="icon" aria-hidden="true"><use href="assets/report-icons.svg#logout"></use></svg>
+                <span>Log out</span>
+            </button>
+        </div>
+        <p class="campus-nav-status" role="status"></p>
+    </header>
+    <main class="page-enter">
+        <header class="reports-hero">
+            <div class="reports-shell reports-hero-copy">
+                <h1>Lost &amp; found<br>on campus.</h1>
+                <p>See what has been found, report an item, or arrange to collect what is yours.</p>
+                <div class="reports-entry-actions">
+                    <a class="reports-explore" id="browse-found" href="#directory-heading">Browse found items <span aria-hidden="true">&#8595;</span></a>
+                    <a class="reports-post" id="post-found" href="manage.html?type=Found">Report a found item <span aria-hidden="true">+</span></a>
+                </div>
+            </div>
+            <img src="assets/campus-workspace.webp" width="2000" height="667" alt="">
+        </header>
+        <div class="reports-shell">
+            <div class="reports-help">
+                <p><strong>Lost something?</strong> Browse first. If you find your item, you can claim it directly.</p>
+                <a id="post-lost" href="manage.html?type=Lost">Post a lost report</a>
+            </div>
+            <section class="directory" aria-labelledby="directory-heading">
+                <div class="directory-heading">
+                    <div>
+                        <h2 id="directory-heading" tabindex="-1">Found items</h2>
+                        <p id="reports-preview-note" hidden>Sample reports for the preview.</p>
+                    </div>
+                    <div class="report-controls">
+                        <div class="report-tabs" role="group" aria-label="Report type">
+                            <button type="button" data-type="Found" aria-pressed="true">Found</button>
+                            <button type="button" data-type="Lost" aria-pressed="false">Lost</button>
+                            <button type="button" data-type="all" aria-pressed="false">All</button>
+                        </div>
+                        <div class="report-category-control">
+                            <label for="report-category" class="form-label">Category</label>
+                            <select id="report-category" class="form-select">
+                                <option value="">All categories</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <p class="report-count" role="status" id="report-count"></p>
+                <noscript><p>Enable JavaScript to browse the sample reports.</p></noscript>
+                <div class="directory-empty" id="report-empty" hidden>
+                    <svg class="icon" aria-hidden="true"><use href="assets/report-icons.svg#other"></use></svg>
+                    <div>
+                        <h3>No reports to show</h3>
+                        <p id="report-empty-copy"></p>
+                    </div>
+                    <a id="report-empty-action" href="manage.html?type=Lost">Post a lost report</a>
+                </div>
+                <div class="report-grid" id="report-grid"></div>
+                <nav class="report-pagination" id="report-pagination" aria-label="Report pages" hidden>
+                    <button type="button" id="previous-page">Previous</button>
+                    <span id="page-label"></span>
+                    <button type="button" id="next-page">Next</button>
+                </nav>
+            </section>
+        </div>
+    </main>
+
+    <template id="report-card">
+        <article class="report-card">
+            <div class="report-card-media">
+                <span class="report-thumbnail" aria-hidden="true" hidden></span>
+                <img class="report-upload" width="320" height="160" alt="" loading="lazy" hidden>
+                <span class="report-icon"><svg class="icon" aria-hidden="true"><use></use></svg></span>
+            </div>
+            <div class="report-card-body">
+                <div class="report-card-labels">
+                    <span class="report-status"></span>
+                    <p class="report-category"></p>
+                </div>
+                <h3></h3>
+                <p class="report-place"></p>
+                <div class="report-card-footer">
+                    <time></time>
+                    <button class="report-details-button" type="button">View details <span aria-hidden="true">&#8599;</span></button>
+                </div>
+            </div>
+        </article>
+    </template>
+
+    <dialog id="report-dialog" class="report-dialog" aria-labelledby="detail-title">
+        <div class="report-dialog-head">
+            <div>
+                <span class="report-status" id="detail-status"></span>
+                <h2 id="detail-title"></h2>
+            </div>
+            <form method="dialog">
+                <button value="close" class="report-dialog-close" aria-label="Close report">
+                    <svg class="icon" aria-hidden="true"><use href="assets/report-icons.svg#close"></use></svg>
+                </button>
+            </form>
+        </div>
+        <div class="report-detail-layout">
+            <div class="report-detail-summary">
+                <div class="report-detail-media">
+                    <span class="report-thumbnail" aria-hidden="true" hidden></span>
+                    <img class="report-upload" alt="" hidden>
+                    <span class="report-icon"><svg class="icon" aria-hidden="true"><use></use></svg></span>
+                </div>
+                <dl class="report-dialog-meta">
+                    <div><dt>Category</dt><dd id="detail-category"></dd></div>
+                    <div><dt>Place</dt><dd id="detail-place"></dd></div>
+                    <div><dt>Date</dt><dd id="detail-date"></dd></div>
+                </dl>
+                <p id="detail-description"></p>
+            </div>
+            <section id="claim-panel" class="claim-panel" aria-labelledby="claim-heading">
+                <span class="claim-panel-icon" aria-hidden="true"><svg class="icon"><use href="assets/report-icons.svg#shield"></use></svg></span>
+                <h3 id="claim-heading">Item status</h3>
+                <p id="claim-guidance"></p>
+                <ol class="claim-path" id="claim-path" hidden>
+                    <li>Answer privately</li>
+                    <li>Ownership review</li>
+                    <li>Pickup instructions</li>
+                </ol>
+                <a id="claim-login" class="btn login-button claim-action" href="login.html" hidden>Log in to claim <span aria-hidden="true">→</span></a>
+                <form id="claim-form" class="report-claim-form" hidden>
+                    <label class="form-label" id="proof-question" for="claim-answer"></label>
+                    <textarea class="form-control" id="claim-answer" rows="4" maxlength="1600" aria-describedby="claim-privacy" required></textarea>
+                    <p class="claim-privacy" id="claim-privacy">Describe a detail only you would know. Keep PINs and passwords private.</p>
+                    <button class="btn login-button claim-action" type="submit">Submit ownership claim <span aria-hidden="true">→</span></button>
+                </form>
+                <p id="claim-message" class="preview-status" role="status"></p>
+                <a class="claim-track" href="claims.html" id="claim-track" hidden>Track in My claims <span aria-hidden="true">→</span></a>
+            </section>
+        </div>
+    </dialog>
+</body>
+</html>

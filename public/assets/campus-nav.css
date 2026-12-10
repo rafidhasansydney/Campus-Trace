@@ -1,0 +1,65 @@
+html:has(.campus-nav) { scrollbar-gutter: stable; }
+
+.campus-nav {
+    position: relative;
+    z-index: 1;
+    border-bottom: 1px solid #315449;
+    background: #10342d;
+    color: #eff6e7;
+}
+
+.campus-nav-inner {
+    display: flex;
+    align-items: center;
+    width: var(--campus-content-width);
+    min-height: 70px;
+    gap: clamp(12px, 2vw, 30px);
+    margin-inline: auto;
+    padding-block: 9px;
+}
+
+.campus-brand { color: inherit; text-decoration: none; font-size: 1.11rem; }
+.campus-brand:hover { color: #ffde9b; }
+.campus-nav nav { display: flex; gap: 4px; margin-left: auto; }
+.campus-nav :is(nav a, .campus-account-action) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    gap: 7px;
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: #e4efe7;
+    text-align: center;
+    text-decoration: none;
+    font-size: .86rem;
+    font-weight: 650;
+    line-height: 1.25;
+}
+.campus-nav .icon { width: 17px; height: 17px; flex: 0 0 auto; }
+.campus-nav nav a[aria-current="page"] { border-color: #547765; background: #244a3d; color: #ffde9b; }
+.campus-nav .campus-account-action { border-color: #547765; }
+.campus-nav :is(nav a, .campus-account-action):hover { border-color: #759587; background: #2a5748; color: #ffde9b; }
+.campus-nav :is(a, button):focus-visible { outline: 2px solid #ffde9b; outline-offset: 2px; }
+.campus-nav-status:not(:empty) { width: var(--campus-content-width); margin: 0 auto; padding: 0 0 10px; color: #ffe0a2; }
+.campus-nav-status:empty { display: none; }
+.campus-nav .claims-label-admin { display: none; }
+:root[data-campus-nav-role="admin"] .campus-nav .claims-label-admin { display: inline; }
+:root[data-campus-nav-role="admin"] .campus-nav .claims-label-student { display: none; }
+:root[data-campus-nav-role] .campus-nav #reports-login,
+:root:not([data-campus-nav-role]) .campus-nav :is(nav, .campus-logout) { display: none; }
+.campus-nav #reports-login { margin-left: auto; }
+
+@media (max-width: 720px) {
+    .campus-nav-inner { flex-wrap: wrap; justify-content: space-between; min-height: 64px; gap: 8px; }
+    .campus-nav nav { display: grid; flex: 1 0 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); order: 1; margin-left: 0; }
+    .campus-nav nav a { flex-direction: column; min-height: 48px; gap: 4px; padding: 5px 2px; font-size: .73rem; }
+    .campus-nav .campus-account-action { min-height: 37px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .campus-nav :is(nav a, .campus-account-action) { transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+}

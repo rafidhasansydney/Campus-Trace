@@ -7,108 +7,135 @@
     <title>Profile | CampusTrace</title>
     <link rel="icon" href="assets/brand.svg?v=2" type="image/svg+xml">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="assets/login.css?v=8">
-    <link rel="stylesheet" href="assets/profile.css?v=2">
-    <link rel="stylesheet" href="assets/motion.css?v=2">
-    <script src="assets/profile.js" defer></script>
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="assets/login.css?v=9">
+    <script src="assets/campus-nav-state.js?v=1"></script>
+    <link rel="stylesheet" href="assets/campus-nav.css?v=2">
+    <link rel="stylesheet" href="assets/workspace.css?v=6">
+    <link rel="stylesheet" href="assets/profile.css?v=4">
+    <link rel="stylesheet" href="assets/motion.css?v=3">
+    <script src="assets/campus-api.js?v=3" defer></script>
+    <script src="assets/campus-nav.js?v=2" defer></script>
+    <script src="assets/profile.js?v=7" defer></script>
 </head>
-<body class="profile-page">
-    <header class="profile-nav">
-        <div class="profile-container profile-nav-inner">
-            <a class="wordmark profile-brand" href="./">
-                <img class="wordmark-icon" src="assets/brand.svg?v=2" width="39" height="39" alt="">
+<body class="workspace-page profile-page">
+    <header class="campus-nav">
+        <div class="campus-nav-inner">
+            <a class="wordmark campus-brand" href="reports.html" aria-label="CampusTrace home">
+                <img class="wordmark-icon" src="assets/brand.svg?v=2" width="40" height="40" alt="">
                 <span>CampusTrace</span>
             </a>
-            <a class="profile-return" href="./">Back to login</a>
+            <nav aria-label="CampusTrace pages">
+                <a href="manage.html" id="manage-link">
+                    <svg class="icon" aria-hidden="true"><use href="assets/report-icons.svg#reports"></use></svg>
+                    <span>My reports</span>
+                </a>
+                <a href="claims.html" id="claims-link">
+                    <svg class="icon" aria-hidden="true"><use href="assets/report-icons.svg#claims"></use></svg>
+                    <span class="claims-label-student">Claims</span>
+                    <span class="claims-label-admin">Review claims</span>
+                </a>
+                <a href="profile.html" id="profile-link" aria-current="page">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#person"></use></svg>
+                    <span>Profile</span>
+                </a>
+            </nav>
+            <a class="campus-account-action" href="login.html" id="reports-login">Log in</a>
+            <button class="campus-account-action campus-logout" type="button">
+                <svg class="icon" aria-hidden="true"><use href="assets/report-icons.svg#logout"></use></svg>
+                <span>Log out</span>
+            </button>
         </div>
+        <p class="campus-nav-status" role="status"></p>
     </header>
-
-    <main class="profile-container page-enter">
-        <header class="profile-heading">
-            <h1>Your profile</h1>
-            <p>Manage your account details and password.</p>
+    <main id="workspace-content" class="workspace-shell page-enter">
+        <header class="workspace-heading profile-heading">
+            <div class="workspace-heading-inner">
+                <h1>Your profile</h1>
+                <div class="profile-identity">
+                    <span class="profile-avatar" id="profile-initials" aria-hidden="true">MC</span>
+                    <div class="profile-identity-text">
+                        <strong id="profile-display-name">Morgan Chowdhury</strong>
+                        <span id="profile-display-email">morgan@example.com</span>
+                        <span class="profile-role" id="profile-role" hidden></span>
+                    </div>
+                </div>
+            </div>
         </header>
 
-        <div class="profile-identity">
-            <span class="profile-avatar" id="profile-initials" aria-hidden="true">MC</span>
-            <div class="profile-identity-text">
-                <strong id="profile-display-name">Morgan Chowdhury</strong>
-                <span id="profile-display-email">morgan@example.com</span>
+        <div class="workspace-content">
+            <p class="profile-preview-note">Profile preview with sample details. Changes reset when you refresh.</p>
+            <div class="workspace-grid profile-grid">
+                <section class="workspace-card profile-card" aria-labelledby="details-heading">
+                    <header class="profile-card-heading">
+                        <span class="profile-card-icon">
+                            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#person"></use></svg>
+                        </span>
+                        <div><h2 id="details-heading">Personal details</h2><p>Update the name and email on your account.</p></div>
+                    </header>
+
+                    <form class="login-form" id="details-form" method="post">
+                        <div>
+                            <label class="form-label" for="profile-name">Full name</label>
+                            <div class="field-control">
+                                <svg class="icon field-icon" aria-hidden="true"><use href="assets/icons.svg#person"></use></svg>
+                                <input class="form-control" id="profile-name" type="text" autocomplete="name"
+                                       value="Morgan Chowdhury" maxlength="100" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label" for="profile-email">Email address</label>
+                            <div class="field-control">
+                                <svg class="icon field-icon" aria-hidden="true"><use href="assets/icons.svg#mail"></use></svg>
+                                <input class="form-control" id="profile-email" type="email" autocomplete="email"
+                                       value="morgan@example.com" maxlength="254" required>
+                            </div>
+                        </div>
+                        <button class="btn login-button profile-submit" type="submit" disabled>Save details</button>
+                        <p class="preview-status" role="status"></p>
+                    </form>
+                </section>
+
+                <section class="workspace-card profile-card" aria-labelledby="password-heading">
+                    <header class="profile-card-heading">
+                        <span class="profile-card-icon">
+                            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lock"></use></svg>
+                        </span>
+                        <div><h2 id="password-heading">Password</h2><p>Change the password you use to log in.</p></div>
+                    </header>
+
+                    <form class="login-form" id="password-form" method="post">
+                        <div>
+                            <label class="form-label" for="current-password">Current password</label>
+                            <div class="field-control">
+                                <svg class="icon field-icon" aria-hidden="true"><use href="assets/icons.svg#lock"></use></svg>
+                                <input class="form-control" id="current-password" type="password"
+                                       autocomplete="current-password" aria-describedby="current-password-hint" required>
+                            </div>
+                            <p class="profile-help" id="current-password-hint">Enter the password you currently use to log in.</p>
+                        </div>
+                        <div>
+                            <label class="form-label" for="new-password">New password</label>
+                            <div class="field-control">
+                                <svg class="icon field-icon" aria-hidden="true"><use href="assets/icons.svg#lock"></use></svg>
+                                <input class="form-control" id="new-password" type="password" autocomplete="new-password"
+                                       minlength="8" aria-describedby="password-hint" required>
+                            </div>
+                            <p class="profile-help" id="password-hint">Use at least 8 characters.</p>
+                        </div>
+                        <div>
+                            <label class="form-label" for="confirm-new-password">Confirm new password</label>
+                            <div class="field-control">
+                                <svg class="icon field-icon" aria-hidden="true"><use href="assets/icons.svg#lock"></use></svg>
+                                <input class="form-control" id="confirm-new-password" type="password"
+                                       autocomplete="new-password" required>
+                            </div>
+                        </div>
+                        <button class="btn login-button profile-submit" type="submit" disabled>Update password</button>
+                        <p class="preview-status" role="status"></p>
+                    </form>
+                </section>
             </div>
-        </div>
-        <p class="profile-preview-note">Profile preview with sample details. Changes reset when you refresh.</p>
-
-        <div class="profile-grid">
-            <section class="profile-card" aria-labelledby="details-heading">
-                <header class="profile-card-heading">
-                    <span class="profile-card-icon">
-                        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#person"></use></svg>
-                    </span>
-                    <h2 id="details-heading">Account details</h2>
-                </header>
-
-                <form class="login-form" id="details-form" method="post">
-                    <div>
-                        <label class="form-label" for="profile-name">Full name</label>
-                        <div class="field-control">
-                            <svg class="icon field-icon" aria-hidden="true"><use href="assets/icons.svg#person"></use></svg>
-                            <input class="form-control" id="profile-name" type="text" autocomplete="name"
-                                   value="Morgan Chowdhury" maxlength="100" required>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="form-label" for="profile-email">Email address</label>
-                        <div class="field-control">
-                            <svg class="icon field-icon" aria-hidden="true"><use href="assets/icons.svg#mail"></use></svg>
-                            <input class="form-control" id="profile-email" type="email" autocomplete="email"
-                                   value="morgan@example.com" maxlength="254" required>
-                        </div>
-                    </div>
-                    <button class="btn login-button profile-submit" type="submit" disabled>Save details</button>
-                    <p class="preview-status" role="status"></p>
-                </form>
-            </section>
-
-            <section class="profile-card" aria-labelledby="password-heading">
-                <header class="profile-card-heading">
-                    <span class="profile-card-icon">
-                        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lock"></use></svg>
-                    </span>
-                    <h2 id="password-heading">Change password</h2>
-                </header>
-
-                <form class="login-form" id="password-form" method="post">
-                    <div>
-                        <label class="form-label" for="current-password">Current password</label>
-                        <div class="field-control">
-                            <svg class="icon field-icon" aria-hidden="true"><use href="assets/icons.svg#lock"></use></svg>
-                            <input class="form-control" id="current-password" type="password"
-                                   autocomplete="current-password" aria-describedby="current-password-hint" required>
-                        </div>
-                        <p class="profile-help" id="current-password-hint">Enter the password you currently use to log in.</p>
-                    </div>
-                    <div>
-                        <label class="form-label" for="new-password">New password</label>
-                        <div class="field-control">
-                            <svg class="icon field-icon" aria-hidden="true"><use href="assets/icons.svg#lock"></use></svg>
-                            <input class="form-control" id="new-password" type="password" autocomplete="new-password"
-                                   minlength="8" aria-describedby="password-hint" required>
-                        </div>
-                        <p class="profile-help" id="password-hint">Use at least 8 characters.</p>
-                    </div>
-                    <div>
-                        <label class="form-label" for="confirm-new-password">Confirm new password</label>
-                        <div class="field-control">
-                            <svg class="icon field-icon" aria-hidden="true"><use href="assets/icons.svg#lock"></use></svg>
-                            <input class="form-control" id="confirm-new-password" type="password"
-                                   autocomplete="new-password" required>
-                        </div>
-                    </div>
-                    <button class="btn login-button profile-submit" type="submit" disabled>Update password</button>
-                    <p class="preview-status" role="status"></p>
-                </form>
-            </section>
         </div>
     </main>
 </body>

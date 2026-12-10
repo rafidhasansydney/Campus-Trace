@@ -5,6 +5,8 @@ const fullName = form.querySelector("#full-name");
 const confirmation = form.querySelector("#confirm-password");
 const submit = form.querySelector("[type=submit]");
 const status = document.querySelector(".preview-status");
+const resume = campusNextPath();
+document.querySelector("#auth-switch").href = campusAuthLink(resume, form.dataset.auth === "login");
 
 function setError(input, message) {
     const error = document.getElementById(input.getAttribute("aria-describedby"));
@@ -62,7 +64,7 @@ for (const field of form.querySelectorAll("input")) {
     });
 }
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
     event.preventDefault();
     status.textContent = "";
     email.value = email.value.trim();
@@ -82,9 +84,21 @@ form.addEventListener("submit", (event) => {
         return;
     }
 
-    status.textContent = form.dataset.auth === "signup"
-        ? "The form is ready. Account creation will become available when the backend is connected."
-        : "The fields look good. Sign-in will be available once the account backend is connected.";
+    submit.disabled = true;
+    form.setAttribute("aria-busy", "true");
+    status.textContent = form.dataset.auth === "signup" ? "Creating your account…" : "Signing in…";
+    try {
+        const {user} = await campusRequest(form.dataset.auth, {
+            data: {name: fullName?.value, email: email.value, password: password.value}
+        });
+        setCampusNavRole(user.role);
+        location.assign(resume || (user.role === "admin" ? "claims.html#review" : "reports.html"));
+    } catch (error) {
+        status.textContent = error.message;
+    } finally {
+        submit.disabled = false;
+        form.removeAttribute("aria-busy");
+    }
 });
 
 submit.disabled = false;
