@@ -1,14 +1,24 @@
-# CampusTrace
+<h1 align="center">CampusTrace</h1>
+<p align="center">A campus lost-and-found app with private ownership checks and recorded handovers.</p>
+<p align="center">
+  <a href="https://campus-trace-mauve.vercel.app"><strong>Open the live app</strong></a>
+  &nbsp;·&nbsp; <a href="#submission-documents">Submission documents</a>
+  &nbsp;·&nbsp; <a href="#run-campustrace-locally">Local setup</a>
+</p>
 
-CampusTrace helps students report, find, and recover belongings on campus. Administrators review ownership claims and record when an item goes back to its owner.
+![CampusTrace campus illustration](public/assets/campus-workspace.webp)
 
-## Who does what
+## What you can do
 
 | User | What they can do |
 | --- | --- |
 | Visitor | Browse public Lost and Found reports by type and category. |
 | Student | Post reports, manage their own reports, submit claims on found items, and check decisions and pickup instructions. |
 | Administrator | Review private claim evidence, approve or reject claims, provide pickup instructions, and record completed returns. |
+
+Reports are paginated and filterable by type and category. Students can attach photos to reports and receive in-app updates when a claim is reviewed or an item is returned. The admin review page summarizes pending claims, pickups and returns.
+
+**Stack** · HTML, Bootstrap, CSS and JavaScript Fetch on the frontend · PHP and PDO on the backend · MySQL or MariaDB locally · Vercel and MySQL-compatible TiDB Cloud for the live deployment.
 
 ## How a return works
 
@@ -64,13 +74,18 @@ python -m http.server 9327 --bind 127.0.0.1 --directory public
 
 The preview includes sample [reports](http://127.0.0.1:9327/reports.html) and a sample [profile](http://127.0.0.1:9327/profile.html).
 
-### Vercel
+## Live deployment
 
-Import the repository only after reviewing the local app. The repository includes a candidate configuration for the Vercel PHP community runtime. Import **database/schema.sql** into a hosted MySQL database and set **DB_HOST**, **DB_PORT**, **DB_NAME**, **DB_USER**, and **DB_PASSWORD** in the Vercel project. If your provider requires a TLS CA file, set **DB_SSL_CA** to the CA path available to PHP. Check the deployed health endpoint and the complete return flow before sharing the URL.
+The production site runs on Vercel with a TiDB Cloud database. The [public health endpoint](https://campus-trace-mauve.vercel.app/api/index.php?action=health) checks the database connection. [Open CampusTrace](https://campus-trace-mauve.vercel.app)
+
+To deploy your own instance, import [the schema](database/schema.sql) into your hosted database and set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` in Vercel. Set `DB_SSL_CA` to a CA file available to the PHP runtime when certificate verification requires it. [Vercel configuration](vercel.json)
 
 ## Submission documents
 
-- [Project proposal](CampusTraceProjectProposal.pdf)
-- [Technical document](docs/CampusTrace_Technical_Document.pdf)
-- [User guide](docs/CampusTrace_User_Guide.pdf)
-- [Code walkthrough](docs/CampusTrace_Code_Walkthrough.pdf)
+| Document | Contents |
+| --- | --- |
+| [Project proposal](CampusTraceProjectProposal.pdf) | Problem, audience, scope and feature list |
+| [Technical document](docs/CampusTrace_Technical_Document.pdf) | ER diagram, table definitions and setup |
+| [User guide](docs/CampusTrace_User_Guide.pdf) | Screenshots and steps for students and admins |
+| [Code walkthrough](docs/CampusTrace_Code_Walkthrough.pdf) | Key files, design decisions and a bug fix |
+| [AI assistance log](AI_LOG.md) | Project decisions and the use of AI during development |
